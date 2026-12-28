@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nightstand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nightstand">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="view-library" class="view">
+  <header class="top">
+    <h1>Library</h1>
+    <button class="pill" id="btn-import">Add book</button>
+  </header>
+  <div id="book-list"></div>
+  <p class="foot" id="storage-note"></p>
+</main>
+
+<main id="view-player" class="view" hidden>
+  <div id="player-empty" class="empty">
+    <p class="empty-title">Nothing playing</p>
+    <p>Pick a book from your library.</p>
+  </div>
+  <div id="player-body" hidden>
+    <div class="cover-wrap"><div id="p-cover" class="cover big"></div></div>
+    <h2 id="p-title"></h2>
+    <p id="p-author" class="muted"></p>
+    <button id="p-chapter" class="chapter-line"></button>
+
+    <input type="range" id="p-scrub" min="0" max="100" value="0" step="1" aria-label="Position in chapter">
+    <div class="times"><span id="p-elapsed">0:00</span><span id="p-bookleft"></span><span id="p-remain">-0:00</span></div>
+
+    <div class="transport">
+      <button id="b-prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="b-back" class="skip" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg><span>15</span></button>
+      <button id="b-play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" id="ico-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" id="ico-pause" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button id="b-fwd" class="skip" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg><span>30</span></button>
+      <button id="b-next" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+
+    <div class="tools">
+      <button id="t-speed"><b id="t-speed-val">1×</b><span>Speed</span></button>
+      <button id="t-chapters"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z"/></svg><span>Chapters</span></button>
+      <button id="t-timer"><svg viewBox="0 0 24 24" id="t-timer-ico"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><b id="t-timer-val" hidden></b><span>Sleep</span></button>
+      <button id="t-mark"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Bookmark</span></button>
+      <button id="t-marks"><b id="t-marks-val">0</b><span>Saved</span></button>
+    </div>
+  </div>
+</main>
+
+<main id="view-log" class="view" hidden>
+  <header class="top"><h1>Listening log</h1></header>
+  <div id="log-stats" class="stats"></div>
+  <div id="log-list"></div>
+</main>
+
+<nav class="tabs">
+  <button data-tab="library" class="on"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5.2l3.8-1 3.7 14.6-3.8 1z" transform="scale(.92) translate(0 1)"/></svg>Library</button>
+  <button data-tab="player"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>Listen</button>
+  <button data-tab="log"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm1 4v4.6l3.5 2-1 1.7L11 12.7V7z"/></svg>Log</button>
+</nav>
+
+<input type="file" id="file-input" multiple hidden accept=".m4b,.m4a,.mp3,.aac,.ogg,.opus,.flac,.wav,audio/*">
+<div id="toast" hidden></div>
+
+<script src="meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
