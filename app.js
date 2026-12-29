@@ -346,12 +346,13 @@ function renderPlayerLive(pos) {
   }
   $('#p-bookleft').textContent = span((b.duration - pos) / rate) + ' left';
   const on = playing();
-  $('#ico-play').hidden = on; $('#ico-pause').hidden = !on;
+  // SVG elements have no .hidden property, so set the attribute
+  $('#ico-play').toggleAttribute('hidden', on); $('#ico-pause').toggleAttribute('hidden', !on);
   $('#b-play').setAttribute('aria-label', on ? 'Pause' : 'Play');
 
   const tb = $('#t-timer'), tv = $('#t-timer-val'), ti = $('#t-timer-ico');
   tb.classList.toggle('active', !!P.timer);
-  tv.hidden = !P.timer; ti.hidden = !!P.timer;
+  tv.hidden = !P.timer; ti.toggleAttribute('hidden', !!P.timer);
   if (P.timer) tv.textContent = P.timer.type === 'time' ? clock(P.timer.left / 1000) : 'Ch. end';
 
   if (Date.now() - lastStateSent > 4000) { lastStateSent = Date.now(); updatePositionState(pos); }
