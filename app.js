@@ -566,9 +566,13 @@ function confirmDelete(b) {
 // ---------- import ----------
 $('#btn-import').onclick = () => $('#file-input').click();
 $('#file-input').addEventListener('change', e => {
-  const files = [...e.target.files].sort((a, b) => natural.compare(a.name, b.name));
+  // No accept filter on the input: the iPhone file picker greys out .m4b when one is set.
+  const picked = [...e.target.files];
+  const files = picked
+    .filter(f => /\.(m4b|m4a|mp4|mp3|aac|ogg|opus|flac|wav)$/i.test(f.name) || (f.type || '').startsWith('audio/'))
+    .sort((a, b) => natural.compare(a.name, b.name));
   e.target.value = '';
-  if (!files.length) return;
+  if (!files.length) { if (picked.length) toast('That is not an audio file (M4B, M4A or MP3)', 4000); return; }
   if (files.length === 1) return importBooks([files]);
   sheet(`${files.length} files selected`, (body, close) => {
     body.append(

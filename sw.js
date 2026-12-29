@@ -1,5 +1,5 @@
 // Offline shell cache. Audiobook files live in IndexedDB, not here.
-const CACHE = 'nightstand-v1';
+const CACHE = 'nightstand-v2';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './meta.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
